@@ -45,7 +45,27 @@
     if (g.roundRect) g.roundRect(16, 10, 768, 380, 23);
     else g.rect(16, 10, 768, 380);
     g.clip();
-    if (item.per === 4) {
+    if (item.per === 3) {
+      // Trois bandes verticales de 30 × 50 mm. Préserver les proportions du fichier.
+      const source = item.image || vignette({...item,per:1});
+      for (const pos of [.04,.35,.66]) {
+        g.save();
+        const width=768*.3;
+        g.translate(16+pos*768+width/2,200);
+        g.rotate(-Math.PI/2);
+        g.fillStyle = '#fff';
+        g.fillRect(-190,-width/2,380,width);
+        if (item.image) {
+          const s = Math.min(380/source.width,width/source.height);
+          g.drawImage(source,-source.width*s/2,-source.height*s/2,source.width*s,source.height*s);
+        } else {
+          g.drawImage(source,16,10,768,380,-190,-width/2,380,width);
+        }
+        g.strokeStyle='#615d6c';g.lineWidth=1.6;g.setLineDash([6,5]);
+        g.strokeRect(-190,-width/2,380,width);
+        g.restore();
+      }
+    } else if (item.per === 4) {
       const mini = vignette({...item,per:1});
       for (const x of [16,400]) for (const y of [10,200]) {
         g.drawImage(mini,16,10,768,380,x,y,384,190);

@@ -76,16 +76,17 @@
   function showProof(i, single = false) {
     chosen = (i+proofs.length)%proofs.length;
     const source = proofs[chosen];
-    const isFour = !!source.querySelector('.grid-cut');
+    const per = source.querySelector('.three') ? 3 : source.querySelector('.grid-cut') ? 4 : 1;
     const name = source.parentNode.querySelector('strong').textContent;
     $('#previewBg').className = source.parentNode.classList[1];
     previewImg.src = 'assets/etiquettes/'+source.dataset.proof+'.webp';
-    previewImg.alt = name + (isFour && !single ? ', planche de quatre étiquettes' : ', étiquette à plat');
-    previewImg.parentNode.classList.toggle('one', single);
-    $('#titrePlanche').textContent = name;
-    $('#proofSize').textContent = !isFour ? 'Étiquette entière de 10 × 5 cm · ' + source.parentNode.querySelector('figcaption span').textContent :
-      single ? 'Après découpe, chaque étiquette mesure 5 × 2,5 cm.' : 'Planche de 10 × 5 cm · 4 étiquettes de 5 × 2,5 cm à découper vous-même.';
-    detailBtn.hidden = !isFour;
+    previewImg.alt = name + (per > 1 && !single ? ', planche de ' + per + ' étiquettes' : ', étiquette à plat');
+    previewImg.parentNode.classList.toggle('one', single && per === 4);
+    previewImg.parentNode.classList.toggle('bee', single && per === 3);
+    $('#titrePlanche').textContent = name.split(' · ')[0];
+    $('#proofSize').textContent = per === 1 ? 'Étiquette entière de 10 × 5 cm · ' + source.parentNode.querySelector('figcaption span').textContent :
+      single ? 'Chaque étiquette mesure ' + realSize(per) + '.' : 'Planche de 10 × 5 cm · ' + per + ' étiquettes de ' + realSize(per) + ' à découper vous-même.';
+    detailBtn.hidden = per === 1;
     detailBtn.textContent = single ? 'Revoir la planche entière' : 'Agrandir une étiquette';
     detailBtn.onclick = () => showProof(chosen,!single);
     openModal(proof);
@@ -106,7 +107,7 @@
   const units = n => number.format(n) + (n === 1 ? ' étiquette' : ' étiquettes');
 
   const perSheet = () => Number(form.elements.pose.value);
-  const realSize = per => per === 4 ? '5 × 2,5 cm' : '10 × 5 cm';
+  const realSize = per => per === 4 ? '5 × 2,5 cm' : per === 3 ? '5 × 3 cm' : '10 × 5 cm';
   const pages = item => Math.ceil(item.qty/item.per);
   const sheets = value => number.format(value) + (value === 1 ? ' planche' : ' planches');
 
@@ -127,7 +128,7 @@
     const per = perSheet();
     const total = Math.ceil(v/per);
     $('#nbPlanches').textContent = !qty.validity.valid ? '' : sheets(total) + ' de 10 × 5 cm' +
-      (per === 4 ? ' à découper' + (v % 4 ? ' · ' + number.format(total * 4) + ' emplacements' : '') : '');
+      (per > 1 ? ' à découper' + (v % per ? ' · ' + number.format(total * per) + ' emplacements' : '') : '');
   }
   all('[name=pose]').forEach(el => el.addEventListener('change',() => updateQty()));
   qty.addEventListener('input',() => updateQty());
@@ -238,7 +239,7 @@
         sync();
         recap();
       };
-      text.append(el('strong',name), el('p',units(item.qty)), el('small',realSize(item.per) + ' · ' + sheets(pages(item)) + (item.per === 4 ? ' à découper' : '')));
+      text.append(el('strong',name), el('p',units(item.qty)), el('small',realSize(item.per) + ' · ' + sheets(pages(item)) + (item.per > 1 ? ' à découper' : '')));
       if (requests.length > 1) {
         const see = el('button','Voir');
         see.setAttribute('aria-label','Voir sur l’imprimante, '+name);
@@ -287,7 +288,7 @@
     const lines = requests.map((it,i) => {
       const label = it.name || 'Modèle ' + (i+1);
       return '• ' + label + ' — ' + units(it.qty) + ' de ' + realSize(it.per) +
-        ' (' + sheets(pages(it)) + (it.per === 4 ? ' de 4 à découper' : '') + ')' + (it.file ? ' · ' + it.file : '');
+        ' (' + sheets(pages(it)) + (it.per > 1 ? ' de ' + it.per + ' à découper' : '') + ')' + (it.file ? ' · ' + it.file : '');
     });
     message.value = ['Bonjour LabelPrint,','','Je souhaite un devis pour ' + units(count()) + '.','',
         ...lines,'','Au total, ' + sheets(requests.reduce((s,it) => s+pages(it),0)) + ' de 10 × 5 cm.','Merci de me préciser le prix et le délai.','','Bonne journée !'].join('\n');

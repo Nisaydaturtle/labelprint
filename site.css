@@ -435,3 +435,19 @@ details p a{text-decoration:underline;text-underline-offset:3px;color:#6721c8}
   .rule-v.part{height:50%;font-size:12px}
   .cut-call .button{font-size:15px;padding-inline:12px}
 }
+
+/* Sur le BAT propolis, trois bandes de 30 mm, deux gouttières de 1 mm et 4 mm de chaque côté. */
+.grid-cut.three::before,.grid-cut.three::after{display:none}
+.three .rule-h.part{left:4%;width:30%}
+.print-detail.bee{position:relative;aspect-ratio:5/3}
+.print-detail.bee img{position:absolute;width:200%;top:50%;left:50%;transform-origin:19% 50%;transform:translate(-19%,-50%) rotate(90deg)}
+.layout-options>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.layout-options span{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:9px 2px}
+.layout-options i{width:34px;margin-bottom:5px}
+.layout-options [value="3"]+span i:before{content:'';position:absolute;top:0;bottom:0;left:32%;width:34%;border-inline:1px dashed}
+@media(max-width:470px){
+ .layout-options b{font-size:clamp(12px,3.55vw,14px)}
+ .layout-options small{font-size:12px}
+ .layout-options i{display:block;width:28px}
+ .layout-options span{padding-block:7px}
+}

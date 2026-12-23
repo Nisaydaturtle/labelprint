@@ -101,7 +101,7 @@
   const visual = $('#visuel'), error = $('#erreur'), send = $('#valider');
   const choices = all('[data-amount]'), steps = all('[data-step]');
   const requests = [];
-  let editing = -1, thumb = null, filename = '', decoding = 0, selected = null;
+  let editing = -1, artwork = [], decoding = 0, selected = null;
   const number = new Intl.NumberFormat('fr-FR');
   const count = () => requests.reduce((s,item) => s+item.qty,0);
   const units = n => number.format(n) + (n === 1 ? ' étiquette' : ' étiquettes');
@@ -110,6 +110,27 @@
   const realSize = per => per === 4 ? '5 × 2,5 cm' : per === 3 ? '5 × 3 cm' : '10 × 5 cm';
   const pages = item => Math.ceil(item.qty/item.per);
   const sheets = value => number.format(value) + (value === 1 ? ' planche' : ' planches');
+
+  // Les deux prix de chaque offre viennent de la grille visible.
+  const tiers = new Map(all('[data-sheets]').map(row => [Number(row.dataset.sheets), row]));
+  const minimum = Math.min(...tiers.keys());
+  const packActive = () => form.elements.offre.value === 'pack';
+  const designActive = () => form.elements.service.value === 'design';
+  const money = n => n == null ? 'Sur devis' : number.format(n) + ' € HT';
+  const serviceName = it => it.design ? 'Avec conception' : 'Sans conception';
+  function priceFor(it) {
+    const offer = it.pack ? $('#gamme') : tiers.get(Math.max(minimum,pages(it)));
+    if (!offer) return null;
+    return Number(offer.querySelector('[data-service="'+(it.design ? 'design' : 'print')+'"] data').value);
+  }
+  function estimate() {
+    const costs = requests.map(priceFor);
+    return costs.includes(null) ? 'Sur devis' : money(costs.reduce((a,b) => a+b,0));
+  }
+  function showPress(feed = false) {
+    const items = requests.flatMap(it => it.pack ? it.parts : [it]);
+    window.labelPress?.show(items,selected?.pack ? selected.parts[0] : selected,feed);
+  }
 
   function view(panel,label) {
     [form, summary, mail].forEach(part => { part.hidden = part !== panel; });
@@ -129,69 +150,118 @@
     const total = Math.ceil(v/per);
     $('#nbPlanches').textContent = !qty.validity.valid ? '' : sheets(total) + ' de 10 × 5 cm' +
       (per > 1 ? ' à découper' + (v % per ? ' · ' + number.format(total * per) + ' emplacements' : '') : '');
+    const pack = packActive();
+    const cost = design => priceFor({pack,qty:v,per,design});
+    const valid = pack || qty.validity.valid;
+    $('#pricePrint').textContent = valid ? money(cost(false)) : '—';
+    $('#priceDesign').textContent = valid ? money(cost(true)) : '—';
+    const note = pack ? (designActive() ? 'Une création et deux variantes de nom ou de couleur.' : 'Préparez trois fichiers prêts à imprimer.') :
+      (designActive() ? 'Une proposition et deux séries de corrections mineures incluses.' : 'Vous fournissez le fichier prêt à imprimer.');
+    const extra = !pack && valid && total < minimum ? ' Minimum facturé de 10 planches.' : '';
+    $('#scope').textContent = note + extra + ' Hors livraison.';
   }
-  all('[name=pose]').forEach(el => el.addEventListener('change',() => updateQty()));
+  function switchOffer() {
+    const pack = packActive();
+    $('#perSheet').hidden = $('#perSheet').disabled = qty.disabled = $('#amountFields').hidden = pack;
+    $('#packSummary').hidden = $('#variants').hidden = !pack;
+    $('#productLabel').textContent = pack ? 'Produit 1' : 'Nom du produit';
+    $('#produit').placeholder = pack ? 'Bougie Figue' : 'Confiture de fraises';
+    $('#previewLabel').textContent = pack ? 'Aperçus des 3 modèles' : 'Aperçu de votre visuel';
+    $('#chooseLabel').textContent = pack ? 'Choisir les images' : 'Choisir une image';
+    visual.multiple = pack;
+    if (artwork.length > 1) renderImages();
+    $('#imageTip').textContent = (pack ? 'Sélectionnez jusqu’à 3 images dans l’ordre des produits. ' : '') +
+      'JPG, PNG ou WebP. Les aperçus restent sur votre appareil. Joignez vos originaux à l’e-mail.';
+    send.textContent = editing >= 0 ? 'Enregistrer la modification' : pack ? 'Ajouter le pack à la file' : 'Ajouter à la file';
+    title.textContent = pack ? 'Pack découverte de gamme' : editing >= 0 ? 'Modifier l’étiquette' : 'Votre étiquette';
+    updateQty();
+  }
+  all('[name=offre]').forEach(el => el.addEventListener('change',switchOffer));
+  all('[name=pose],[name=service]').forEach(el => el.addEventListener('change',() => updateQty()));
   qty.addEventListener('input',() => updateQty());
   choices.forEach(btn => btn.addEventListener('click',() => updateQty(btn.dataset.amount)));
   steps.forEach(btn => btn.addEventListener('click',() => {
     updateQty(Math.max(1, Math.min(+qty.max, Math.trunc(qty.valueAsNumber || 0) + +btn.dataset.step)));
   }));
 
-  function setImage(image = null, name = '') {
+  function setImages(images = []) {
     decoding++;
-    thumb = image;
-    filename = name;
+    artwork = images;
     visual.value = '';
-    $('#selection').hidden = visual.hidden = !!thumb;
-    $('#imageRecue').hidden = !thumb;
-    $('#filename').textContent = filename;
-    if (thumb) $('#mini').src = thumb.toDataURL('image/webp',.8);
-    else $('#mini').removeAttribute('src');
+    renderImages();
     error.textContent = '';
     send.disabled = false;
   }
-  $('#supprimer').addEventListener('click',() => {setImage(); visual.focus();});
-  visual.addEventListener('change',async () => {
-    const file = visual.files[0];
-    if (!file) return;
-    setImage();
-    if (!['image/jpeg','image/webp','image/png'].includes(file.type)) {
-      error.textContent = 'Choisissez une image JPG, PNG ou WebP pour l’aperçu.';
-      return;
-    }
-    const token = decoding;
+  function renderImages() {
+    const images = packActive() ? artwork : artwork.slice(0,1);
+    $('#selection').hidden = visual.hidden = images.length > 0;
+    $('#imageRecue').hidden = !images.length;
+    $('#filename').textContent = images.map(entry => entry.file).join(', ');
+    all('#imageRecue .extra-mini').forEach(el => el.remove());
+    $('#mini').removeAttribute('src');
+    images.forEach(({image},i) => {
+      const mini = i === 0 ? $('#mini') : el('img');
+      if (i) {
+        mini.className = 'extra-mini';
+        mini.alt = 'Modèle ' + (i+1);
+        $('#filename').before(mini);
+      }
+      mini.src = image.toDataURL('image/webp',.8);
+    });
+  }
+  $('#supprimer').addEventListener('click',() => {setImages(); visual.focus();});
+  async function thumbnail(file) {
     const image = new Image();
     const url = URL.createObjectURL(file);
-    send.disabled = true;
     try {
       image.src = url;
       await image.decode();
-      if (token !== decoding) return;
       const factor = Math.min(1, 960/image.naturalWidth, 480/image.naturalHeight);
       const small = document.createElement('canvas');
       small.width = Math.max(1,Math.round(image.naturalWidth*factor));
       small.height = Math.max(1,Math.round(image.naturalHeight*factor));
       small.getContext('2d').drawImage(image,0,0,small.width,small.height);
-      setImage(small,file.name);
+      return {image:small,file:file.name};
+    } finally { URL.revokeObjectURL(url); }
+  }
+  visual.addEventListener('change',async () => {
+    const files = Array.from(visual.files);
+    if (!files.length) return;
+    setImages();
+    if (files.length > (packActive() ? 3 : 1)) {
+      error.textContent = 'Sélectionnez au maximum une image par modèle.';
+      return;
+    }
+    if (files.some(file => !['image/jpeg','image/webp','image/png'].includes(file.type))) {
+      error.textContent = 'Choisissez une image JPG, PNG ou WebP pour l’aperçu.';
+      return;
+    }
+    const token = decoding;
+    send.disabled = true;
+    try {
+      const images = await Promise.all(files.map(thumbnail));
+      if (token === decoding) setImages(images);
     } catch {
       if (token !== decoding) return;
-      setImage();
+      setImages();
       error.textContent = 'L’image ne peut pas être lue. Essayez un autre fichier ou continuez sans aperçu.';
-    } finally {
-      URL.revokeObjectURL(url);
     }
   });
-  function add(i = -1, per = 1) {
+  const productFields = [$('#produit'),$('#variant2'),$('#variant3')];
+  function add(i = -1, options = {}) {
     editing = i;
     const item = requests[i];
     form.reset();
-    form.elements.pose.value = String(item?.per || per);
-    updateQty(item ? item.qty : 100);
-    $('#produit').value = item ? item.name : '';
-    setImage(item?.image,item?.file);
-    send.textContent = item ? 'Enregistrer la modification' : 'Ajouter à la file';
+    form.elements.pose.value = String(item?.per || options.per || 1);
+    form.elements.offre.value = (item?.pack ?? options.pack) ? 'pack' : 'single';
+    form.elements.service.value = (item?.design ?? options.design) ? 'design' : 'print';
+    qty.value = item?.pack ? 100 : (item?.qty ?? options.qty ?? 100);
+    const parts = item?.pack ? item.parts : [item];
+    productFields.forEach((field,index) => { field.value = parts[index]?.name || ''; });
+    setImages(parts.filter(part => part?.image));
+    switchOffer();
     $('#annuler').hidden = !requests.length;
-    view(form, item ? 'Modifier l’étiquette' : 'Votre étiquette');
+    view(form,title.textContent);
   }
 
   function sync() {
@@ -202,7 +272,8 @@
     $('.return-file').textContent = 'Ma file · ' + units(total);
     $('#total').textContent = units(total);
     $('#nbTotal').textContent = sheets(requests.reduce((sum,item) => sum + pages(item),0)) + ' de 10 × 5 cm';
-    window.labelPress?.show(requests,selected);
+    $('#quoteTotal').textContent = estimate();
+    showPress();
   }
   function el(tag, label) {
     const node = document.createElement(tag);
@@ -210,9 +281,9 @@
     return node;
   }
   function recap() {
-    if (!requests.length) return add();
     const list = $('#liste');
     list.replaceChildren();
+    if (!requests.length) return add();
     requests.forEach((item,i) => {
       const row = el('li');
       row.className = 'entry';
@@ -228,7 +299,7 @@
         row.append(ticket);
       }
       const text = el('div');
-      const name = item.name || item.file || 'Étiquette ' + (i+1);
+      const name = item.pack ? 'Pack découverte de gamme' : item.name || item.file || 'Étiquette ' + (i+1);
       const edit = el('button','Modifier'), del = el('button','Supprimer');
       edit.setAttribute('aria-label','Modifier ' + name);
       del.setAttribute('aria-label','Supprimer ' + name);
@@ -239,7 +310,13 @@
         sync();
         recap();
       };
-      text.append(el('strong',name), el('p',units(item.qty)), el('small',realSize(item.per) + ' · ' + sheets(pages(item)) + (item.per > 1 ? ' à découper' : '')));
+      text.append(el('strong',name));
+      if (item.pack) {
+        text.append(el('p','3 × 10 étiquettes de 10 × 5 cm'),el('small',item.parts.map((p,j) => p.name || p.file || 'Produit '+(j+1)).join(' · ')));
+      } else {
+        text.append(el('p',units(item.qty)), el('small',realSize(item.per) + ' · ' + sheets(pages(item)) + (item.per > 1 ? ' à découper' : '')));
+      }
+      text.append(el('b',serviceName(item) + ' · ' + money(priceFor(item))));
       if (requests.length > 1) {
         const see = el('button','Voir');
         see.setAttribute('aria-label','Voir sur l’imprimante, '+name);
@@ -255,21 +332,35 @@
   form.addEventListener('submit',e => {
     e.preventDefault();
     if (!form.reportValidity() || send.disabled) return;
-    selected = {name:$('#produit').value.trim(),qty:qty.valueAsNumber,per:perSheet(),image:thumb,file:filename};
+    const design = designActive();
+    const data = (field,i) => ({name:field.value.trim(),image:artwork[i]?.image,file:artwork[i]?.file});
+    if (packActive()) {
+      const parts = productFields.map((field,i) => ({...data(field,i),per:1,qty:10}));
+      selected = {pack:true,design,per:1,qty:30,parts,image:parts[0].image};
+    } else {
+      selected = {...data(productFields[0],0),pack:false,design,qty:qty.valueAsNumber,per:perSheet()};
+    }
     if (editing === -1) requests.push(selected);
     else requests[editing] = selected;
     sync();
     recap();
   });
-  all('[data-new]').forEach(btn => btn.addEventListener('click',() => add(-1,btn.hasAttribute('data-four') ? 4 : 1)));
+  all('[data-new]').forEach(btn => btn.addEventListener('click',() => add(-1,{
+    per:btn.hasAttribute('data-four') ? 4 : 1,
+    qty:btn.dataset.start === 'other' ? '' : btn.dataset.start
+  })));
+  all('.pick-rate[data-service]').forEach(btn => btn.addEventListener('click',() => add(-1,{
+    pack:!!btn.closest('#gamme'), qty:btn.closest('[data-sheets]')?.dataset.sheets,
+    design:btn.dataset.service === 'design'
+  })));
   all('[data-queue]').forEach(btn => btn.addEventListener('click',recap));
   $('#encore').addEventListener('click',() => add());
   $('#annuler').addEventListener('click',recap);
   $('#retour').addEventListener('click',recap);
-  atelier.addEventListener('close',() => {setImage();});
+  atelier.addEventListener('close',() => {if (!atelier.open) setImages();});
   function preview(item) {
     selected = item;
-    window.labelPress?.show(requests, selected, true);
+    showPress(true);
     atelier.close();
     $('#motion').focus({preventScroll:true});
     $('#imprimante').scrollIntoView({block:'center',behavior:simple.matches ? 'instant' : 'smooth'});
@@ -286,12 +377,19 @@
   }
   $('#demander').addEventListener('click',() => {
     const lines = requests.map((it,i) => {
+      const offer = serviceName(it) + ' · ' + money(priceFor(it));
+      if (it.pack) {
+        const products = it.parts.map((part,j) => '  ' + (j+1) + '. ' + (part.name || 'Produit ' + (j+1)) + (part.file ? ' · '+part.file : ''));
+        return ['• Pack découverte de gamme — 3 × 10 étiquettes de 10 × 5 cm · ' + offer,
+          it.design ? '  Une création et deux variantes simples.' : '  Trois fichiers prêts à imprimer.', ...products].join('\n');
+      }
       const label = it.name || 'Modèle ' + (i+1);
       return '• ' + label + ' — ' + units(it.qty) + ' de ' + realSize(it.per) +
-        ' (' + sheets(pages(it)) + (it.per > 1 ? ' de ' + it.per + ' à découper' : '') + ')' + (it.file ? ' · ' + it.file : '');
+        ' (' + sheets(pages(it)) + (it.per > 1 ? ' de ' + it.per + ' à découper' : '') + ')' + (it.file ? ' · ' + it.file : '') + ' · ' + offer;
     });
     message.value = ['Bonjour LabelPrint,','','Je souhaite un devis pour ' + units(count()) + '.','',
-        ...lines,'','Au total, ' + sheets(requests.reduce((s,it) => s+pages(it),0)) + ' de 10 × 5 cm.','Merci de me préciser le prix et le délai.','','Bonne journée !'].join('\n');
+        ...lines,'','Au total, ' + sheets(requests.reduce((s,it) => s+pages(it),0)) + ' de 10 × 5 cm.',
+        'Estimation hors livraison · ' + estimate() + '.','Merci de me préciser le prix final et le délai.','','Bonne journée !'].join('\n');
     mailLink();
     view(mail,'Demande de devis');
   });

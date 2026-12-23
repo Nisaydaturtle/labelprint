@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#7623e9">
-  <title>LabelPrint · Création et impression d’étiquettes personnalisées</title>
-  <meta name="description" content="Découvrez nos planches de 10 × 5 cm pour pots, bougies, sachets et flacons. Essayez votre visuel sur l’imprimante LabelPrint et indiquez la quantité souhaitée pour un devis.">
+  <title>LabelPrint · Étiquettes en petite série dès 10 exemplaires</title>
+  <meta name="description" content="Impression de 10 étiquettes à 15 € HT ou 100 à 39 € HT avec votre fichier. Comparez les tarifs avec conception et testez trois produits avec le pack découverte de gamme.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:type" content="website">
@@ -17,15 +17,15 @@
   <meta property="og:image:alt" content="L’imprimante LabelPrint fait défiler les étiquettes Zeste et Alto sur un fond violet.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://nisaydaturtle.github.io/labelprint/">
-  <meta property="og:title" content="LabelPrint · Vos étiquettes, à votre image.">
-  <meta property="og:description" content="Conception et impression d’étiquettes pour les artisans et les indépendants. Essayez votre visuel sur notre imprimante virtuelle.">
+  <meta property="og:title" content="LabelPrint · Vos étiquettes en petite série">
+  <meta property="og:description" content="Dès 10 étiquettes à 15 € HT avec votre fichier. Conception et impression pour les artisans et les indépendants. Découvrez le pack de 3 modèles.">
   <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
   <link rel="preload" href="assets/typo/dm-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/typo/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=planches3">
-  <noscript><style>.actions,.menu,.motion,.hardware,[data-new],.slide-controls{display:none!important}.product button,.plaque{pointer-events:none}.direct{display:inline-block;margin-top:.4em}</style></noscript>
+  <link rel="stylesheet" href="site.css?v=petites-series1">
+  <noscript><style>.actions,.menu,.motion,.hardware,[data-new],.slide-controls{display:none!important}.product button,.plaque,.pick-rate{pointer-events:none}.rates caption,.pick-rate .icon{display:none!important}.rates .custom-rate[data-new]{display:flex!important}.direct{display:inline-block;margin-top:.4em}</style></noscript>
   <script defer src="presse.js?v=planches3"></script>
-  <script defer src="site.js?v=planches3"></script>
+  <script defer src="site.js?v=petites-series1"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -46,6 +46,7 @@
       <header class="wrap top">
         <a class="brand" href="#haut" aria-label="LabelPrint, accueil"><img src="assets/logo.svg" alt="LabelPrint" width="1353" height="325"></a>
         <nav id="nav" aria-label="Navigation principale">
+          <a href="#tarifs">Tarifs</a>
           <a href="#realisations">Nos réalisations</a>
           <a href="#etapes">Comment ça marche ?</a>
           <a href="#questions">FAQ</a>
@@ -58,12 +59,15 @@
       </header>
       <section id="accueil" class="wrap hero" aria-labelledby="titre">
         <div class="intro">
-          <h1 id="titre">Vos étiquettes,<br><em>à votre image.</em></h1>
-          <p>On crée et on imprime des étiquettes personnalisées pour les artisans, les marques et les indépendants.</p>
+          <h1 id="titre">Vos étiquettes,<br><em>en petite série.</em></h1>
+          <p>On imprime <strong>10 étiquettes pour 15 € HT</strong> avec votre fichier. Vous lancez votre marque ? On crée aussi votre visuel.</p>
           <noscript><a class="button direct" href="mailto:labelprintdevis@gmail.com?subject=Demande%20de%20devis">Indiquer votre quantité par e-mail</a></noscript>
           <div class="actions">
             <button type="button" class="button" data-new aria-haspopup="dialog"><svg class="icon"><use href="#plus"/></svg>Ajouter votre étiquette à la file</button>
-            <button type="button" class="film" data-film aria-haspopup="dialog"><span><svg class="icon"><use href="#play"/></svg></span>Voir le spot <small>0:31</small></button>
+            <div class="hero-links">
+              <a href="#tarifs" class="rates-link">Voir les tarifs <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <button type="button" class="film" data-film aria-haspopup="dialog"><span><svg class="icon"><use href="#play"/></svg></span>Voir le spot <small>0:31</small></button>
+            </div>
           </div>
           <button type="button" class="return-file" data-queue hidden></button>
         </div>
@@ -89,6 +93,59 @@
         <button type="button" id="motion" class="motion" aria-label="Mettre l’animation en pause" title="Mettre l’animation en pause"><svg class="icon"><use href="#pause"/></svg></button>
       </section>
     </div>
+    <section class="pricing wrap" id="tarifs" aria-labelledby="titreTarifs">
+      <h2 id="titreTarifs">Tarifs des petites séries</h2>
+      <p class="lead-print">Une planche de <strong>10 × 5 cm</strong> donne une grande étiquette ou, après découpe, 3 ou 4 petites. Prix HT par modèle sur papier brillant, hors livraison.</p>
+      <div class="price-layout">
+        <div class="rates">
+          <table>
+            <caption>Choisissez un tarif pour préparer votre devis.</caption>
+            <thead><tr><th scope="col">Planches</th><th scope="col">Sans<br> conception</th><th scope="col">Avec<br> conception</th></tr></thead>
+            <tbody>
+              <tr data-sheets="10">
+                <th scope="row"><b>10</b><span>Découverte</span></th>
+                <td><button type="button" class="pick-rate" data-service="print" aria-haspopup="dialog" aria-label="10 planches, sans conception, 15 euros HT"><data value="15">15 €</data><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></td>
+                <td><button type="button" class="pick-rate" data-service="design" aria-haspopup="dialog" aria-label="10 planches, avec conception, 75 euros HT"><data value="75">75 €</data><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></td>
+              </tr>
+              <tr data-sheets="25">
+                <th scope="row"><b>25</b><span>Essai</span></th>
+                <td><button type="button" class="pick-rate" data-service="print" aria-haspopup="dialog" aria-label="25 planches, sans conception, 19 euros HT"><data value="19">19 €</data><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></td>
+                <td><button type="button" class="pick-rate" data-service="design" aria-haspopup="dialog" aria-label="25 planches, avec conception, 79 euros HT"><data value="79">79 €</data><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></td>
+              </tr>
+              <tr data-sheets="50">
+                <th scope="row"><b>50</b><span>Starter</span></th>
+                <td><button type="button" class="pick-rate" data-service="print" aria-haspopup="dialog" aria-label="50 planches, sans conception, 27 euros HT"><data value="27">27 €</data><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></td>
+                <td><button type="button" class="pick-rate" data-service="design" aria-haspopup="dialog" aria-label="50 planches, avec conception, 87 euros HT"><data value="87">87 €</data><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></td>
+              </tr>
+              <tr data-sheets="100" class="launch">
+                <th scope="row"><b>100</b><span>Lancement</span></th>
+                <td><button type="button" class="pick-rate" data-service="print" aria-haspopup="dialog" aria-label="100 planches, sans conception, 39 euros HT"><data value="39">39 €</data><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></td>
+                <td><button type="button" class="pick-rate" data-service="design" aria-haspopup="dialog" aria-label="100 planches, avec conception, 99 euros HT"><data value="99">99 €</data><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></td>
+              </tr>
+              <tr><th scope="row"><b>250</b><span>et plus</span></th>
+                <td colspan="2"><button type="button" class="pick-rate custom-rate" data-new data-start="250" aria-haspopup="dialog">Sur devis <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="design-note"><strong>La conception coûte 60 € HT par modèle.</strong> Elle comprend une proposition et deux séries de corrections mineures. Pour réimprimer à l’identique, vous payez uniquement l’impression.</p>
+          <p class="other-rates"><button type="button" data-new data-start="other" aria-haspopup="dialog">Choisir une autre quantité <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></p>
+        </div>
+        <aside class="sample-pack" id="gamme" aria-labelledby="titrePack">
+          <div class="scent-labels" aria-hidden="true">
+            <span>Figue</span><span>Cèdre</span><span>Jasmin</span>
+          </div>
+          <h3 id="titrePack">Pack découverte<br><em>de gamme</em></h3>
+          <p><strong>3 modèles × 10 étiquettes.</strong> Testez trois parfums ou trois recettes avec 30 étiquettes de <span class="no-break">10 × 5 cm</span> au total.</p>
+          <div class="pack-rates">
+            <button type="button" class="pick-rate" data-service="print" aria-haspopup="dialog" aria-label="Pack découverte de gamme, sans conception, 29 euros HT"><span>Sans conception</span><data value="29">29 € <small>HT</small></data><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" class="pick-rate" data-service="design" aria-haspopup="dialog" aria-label="Pack découverte de gamme, avec conception, 109 euros HT"><span>Avec conception</span><data value="109">109 € <small>HT</small></data><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <p class="pack-detail">Fournissez trois fichiers prêts à imprimer ou confiez-nous la conception d’un visuel et de deux variantes simples de nom ou de couleur.</p>
+        </aside>
+      </div>
+      <p class="cut-price"><strong>Un petit format ?</strong> Avec quatre étiquettes par planche, 100 étiquettes de 5 × 2,5 cm reviennent à <strong>19 € HT</strong> avec votre fichier. Vous les découpez vous-même. <a href="#decoupes">Voir les découpes</a></p>
+      <noscript><a class="button dark" href="mailto:labelprintdevis@gmail.com?subject=Tarifs%20LabelPrint">Demander un devis par e-mail</a></noscript>
+    </section>
     <section class="work" id="realisations" aria-labelledby="workTitle">
       <div class="wrap">
         <h2 id="workTitle">Nos réalisations</h2>
@@ -117,7 +174,7 @@
           </figure>
         </div>
 
-        <div class="cut-intro">
+        <div class="cut-intro" id="decoupes">
           <h3>Une planche, <em>deux découpes.</em></h3>
           <p>Pour le ravintsara, coupez la planche en deux dans chaque sens. Pour la propolis, suivez les traits verticaux et retirez les marges. Dans les deux cas, vous découpez les étiquettes vous-même.</p>
         </div>
@@ -162,8 +219,8 @@
       <div class="wrap">
         <h2>Comment ça marche ?</h2>
         <ol>
-          <li><b>Ajoutez votre étiquette</b><p>Indiquez le nombre d’étiquettes et choisissez une, trois ou quatre par planche. Importez un seul visuel pour le voir sortir de l’imprimante.</p></li>
-          <li><b>Demandez un devis</b><p>La file récapitule vos quantités dans un e-mail. Joignez vos fichiers ou décrivez votre idée, puis envoyez le message à l’atelier.</p></li>
+          <li><b>Ajoutez votre étiquette</b><p>Choisissez votre tarif avec ou sans conception, la quantité et le nombre d’étiquettes par planche. Pour trois références, essayez le pack découverte de gamme.</p></li>
+          <li><b>Demandez un devis</b><p>La file prépare un e-mail avec vos choix et le tarif indicatif. Joignez vos fichiers ou décrivez votre idée, puis envoyez le message à l’atelier.</p></li>
           <li><b>Validez et réglez</b><p>Après votre accord sur le devis et le visuel, on vous envoie un lien de paiement Stripe par e-mail. On lance l’impression une fois le paiement confirmé.</p></li>
         </ol>
         <button type="button" data-new class="button dark" aria-haspopup="dialog"><svg class="icon"><use href="#plus"/></svg>Ajouter votre étiquette à la file</button>
@@ -175,7 +232,8 @@
         <details><summary>Quelles dimensions proposez-vous ?</summary><p>Notre seul format d’impression est actuellement de 10 × 5 cm. Vous pouvez garder la planche entière ou la découper vous-même en trois étiquettes de 5 × 3 cm ou en quatre de 5 × 2,5 cm. Nous livrons les planches entières.</p></details>
         <details><summary>Comment régler mon devis ?</summary><p>Une fois le devis et le visuel validés, vous recevez un lien individuel vers une page hébergée par Stripe. Le nom L’Artisan Bio – MIAMLOU peut apparaître au paiement. Vérifiez la référence et le montant avant de régler. Nous ne demandons jamais vos coordonnées bancaires par e-mail.</p><p><a href="mailto:labelprintdevis@gmail.com?subject=Mon%20lien%20de%20paiement%20LabelPrint&amp;body=Bonjour%2C%0AJe%20souhaite%20recevoir%20le%20lien%20de%20paiement%20pour%20mon%20devis%20">Demander un nouveau lien de paiement</a></p></details>
         <details><summary>Je n’ai pas encore de visuel. Pouvez-vous le créer ?</summary><p>Oui. Précisez le produit, son nom et la quantité souhaitée. Dans votre e-mail, décrivez les couleurs ou le style que vous aimez et joignez votre logo si vous en avez un.</p></details>
-        <details><summary>Est-ce possible pour une petite série ?</summary><p>Oui, indiquez le nombre d’exemplaires dont vous avez besoin. Pour plusieurs modèles, ajoutez chaque étiquette avec sa propre quantité.</p></details>
+        <details><summary>Comment calculez-vous le prix d’une petite série ?</summary><p>Le tarif dépend du nombre de planches de 10 × 5 cm pour chaque modèle. Le minimum facturé est de 10 planches. La <a href="#tarifs">grille des tarifs</a> indique les prix HT, hors livraison. Nous confirmons le montant final par devis, y compris pour les quantités intermédiaires et à partir de 250 planches.</p></details>
+        <details><summary>Que comprend le pack découverte de gamme ?</summary><p>Vous recevez 10 exemplaires de chacun de vos 3 modèles au format 10 × 5 cm. Le pack coûte 29 € HT avec vos trois fichiers prêts. À 109 € HT, nous concevons une étiquette et deux variantes de nom ou de couleur. Pour trois créations distinctes, demandez un devis personnalisé.</p></details>
         <details><summary>Comment vous envoyer mon fichier ?</summary><p>Votre aperçu reste sur votre appareil. Joignez le fichier original de chaque étiquette à votre e-mail, de préférence en PDF ou en image haute définition.</p></details>
         <details><summary>Ajouter une étiquette lance-t-il l’impression ?</summary><p>Non. La file affiche une simulation dans cet onglet. Votre demande arrive à l’atelier lorsque vous envoyez l’e-mail. Nous lançons l’impression après validation du devis et du visuel, une fois le paiement confirmé.</p></details>
       </div>
@@ -210,7 +268,15 @@
       <button class="close" data-close aria-label="Fermer"><svg class="icon"><use href="#close"/></svg></button>
       <h2 id="atelierTitre" tabindex="-1">Votre étiquette</h2>
       <form id="ajout">
-        <fieldset class="layout-options">
+        <fieldset class="offer-choice">
+          <legend>Votre série</legend>
+          <div>
+            <label><input type="radio" name="offre" value="single" checked><span>Un modèle</span></label>
+            <label><input type="radio" name="offre" value="pack"><span>Pack 3 × 10</span></label>
+          </div>
+        </fieldset>
+        <p id="packSummary" hidden>3 modèles de 10 étiquettes chacun, soit 30 étiquettes de 10 × 5 cm.</p>
+        <fieldset class="layout-options" id="perSheet">
           <legend>Sur une planche de 10 × 5 cm</legend>
           <div>
             <label><input type="radio" name="pose" value="1" checked><span><i></i><b>1 étiquette</b><small>10 × 5 cm</small></span></label>
@@ -218,6 +284,7 @@
             <label><input type="radio" name="pose" value="4"><span><i></i><b>4 étiquettes</b><small>5 × 2,5 cm</small></span></label>
           </div>
         </fieldset>
+        <div id="amountFields">
         <label for="qte">Quantité d’étiquettes souhaitée</label>
         <div class="quantity">
           <button type="button" data-step="-1" aria-label="Retirer un exemplaire">−</button>
@@ -225,33 +292,50 @@
           <button type="button" data-step="1" aria-label="Ajouter un exemplaire">+</button>
         </div>
         <div class="options" aria-label="Quantités suggérées">
-          <button type="button" data-amount="25">25</button><button type="button" data-amount="50">50</button><button type="button" data-amount="100">100</button><button type="button" data-amount="250">250</button><button type="button" data-amount="500">500</button>
+          <button type="button" data-amount="10">10</button><button type="button" data-amount="25">25</button><button type="button" data-amount="50">50</button><button type="button" data-amount="100">100</button><button type="button" data-amount="250">250</button>
         </div>
         <p id="nbPlanches" aria-live="polite"></p>
-        <label for="produit">Nom du produit <small>Facultatif</small></label>
-        <input id="produit" maxlength="60" placeholder="Confiture de fraises" autocomplete="off">
-        <label for="visuel">Aperçu de votre visuel <small>Facultatif</small></label>
-        <div class="drop" id="drop">
-          <label for="visuel" id="selection"><svg class="icon"><use href="#upload"/></svg>Choisir une image</label>
-          <input type="file" id="visuel" accept="image/jpeg,image/png,image/webp">
-          <div id="imageRecue" hidden><img alt="Aperçu de votre visuel" id="mini"><span id="filename"></span><button type="button" id="supprimer" aria-label="Retirer le visuel"><svg class="icon"><use href="#close"/></svg></button></div>
         </div>
-        <p class="hint">JPG, PNG ou WebP. L’aperçu reste sur votre appareil. Joignez l’original à votre e-mail de demande de devis.</p>
+        <fieldset class="offer-choice services">
+          <legend>Conception de l’étiquette</legend>
+          <div aria-live="polite">
+            <label><input type="radio" name="service" value="print" checked><span>Sans conception<b id="pricePrint"></b></span></label>
+            <label><input type="radio" name="service" value="design"><span>Avec conception<b id="priceDesign"></b></span></label>
+          </div>
+        </fieldset>
+        <p class="hint" id="scope"></p>
+        <label for="produit"><span id="productLabel">Nom du produit</span> <small>Facultatif</small></label>
+        <input id="produit" maxlength="60" placeholder="Confiture de fraises" autocomplete="off">
+        <div id="variants" hidden>
+          <label for="variant2">Produit 2 <small>Facultatif</small></label>
+          <input id="variant2" maxlength="60" placeholder="Bougie Cèdre" autocomplete="off">
+          <label for="variant3">Produit 3 <small>Facultatif</small></label>
+          <input id="variant3" maxlength="60" placeholder="Bougie Jasmin" autocomplete="off">
+        </div>
+        <label for="visuel"><span id="previewLabel">Aperçu de votre visuel</span> <small>Facultatif</small></label>
+        <div class="drop" id="drop">
+          <label for="visuel" id="selection"><svg class="icon"><use href="#upload"/></svg><span id="chooseLabel">Choisir une image</span></label>
+          <input type="file" id="visuel" accept="image/jpeg,image/png,image/webp">
+          <div id="imageRecue" hidden><img alt="Aperçu de votre visuel" id="mini"><span id="filename"></span><button type="button" id="supprimer" aria-label="Retirer les aperçus"><svg class="icon"><use href="#close"/></svg></button></div>
+        </div>
+        <p class="hint" id="imageTip">JPG, PNG ou WebP. L’aperçu reste sur votre appareil. Joignez l’original à votre e-mail de demande de devis.</p>
         <p class="error" id="erreur" role="alert"></p>
-        <button class="button submit" id="valider" type="submit">Ajouter à la file</button>
+        <div class="submit-strip"><button class="button submit" id="valider" type="submit">Ajouter à la file</button></div>
         <button type="button" class="text-btn" id="annuler" hidden>Retour à ma file</button>
       </form>
       <div id="recap" hidden>
         <ul id="liste"></ul>
         <button type="button" class="text-btn" id="encore">+ Ajouter une autre étiquette</button>
-        <div class="total">Total <strong id="total"></strong></div>
+        <div class="total">Quantité <strong id="total"></strong></div>
         <p id="nbTotal"></p>
+        <div class="quote-line"><span>Estimation</span><strong id="quoteTotal"></strong></div>
+        <p class="hint">Hors livraison. Le montant final vous sera confirmé par devis.</p>
         <button class="button submit" type="button" id="voir">Voir sur l’imprimante <svg class="icon"><use href="#arrow"/></svg></button>
         <button class="button secondary" type="button" id="demander"><svg class="icon"><use href="#mail"/></svg>Demander un devis</button>
         <p class="hint">La file reste dans cet onglet. Elle ne lance aucune impression.</p>
       </div>
       <div id="mailView" hidden>
-        <p>Envoyez cette demande à <strong>labelprintdevis@gmail.com</strong>. Joignez vos fichiers à l’e-mail. Les aperçus restent sur votre appareil.</p>
+        <p>Envoyez cette demande à <strong>labelprintdevis@gmail.com</strong>. Joignez vos fichiers prêts à imprimer ou décrivez le visuel à créer. Les aperçus restent sur votre appareil.</p>
         <textarea id="message" rows="7" aria-label="Votre demande de devis" spellcheck="true"></textarea>
         <a class="button submit" id="ouvrirMail" href="mailto:labelprintdevis@gmail.com">Ouvrir ma messagerie <svg class="icon"><use href="#out"/></svg></a>
         <button class="button secondary" type="button" id="copier">Copier la demande</button>

@@ -71,6 +71,29 @@
   zoom.addEventListener('keydown',e => arrows(e, d => showPhoto(photo+d)));
   gallery.addEventListener('keydown',e => arrows(e,slide));
 
+  const proofs = all('[data-proof]'), proof = $('#preuve'), previewImg = $('#proofImg'), detailBtn = $('#detailBtn');
+  let chosen = 0;
+  function showProof(i, single = false) {
+    chosen = (i+proofs.length)%proofs.length;
+    const source = proofs[chosen];
+    const isFour = !!source.querySelector('.grid-cut');
+    const name = source.parentNode.querySelector('strong').textContent;
+    $('#previewBg').className = source.parentNode.classList[1];
+    previewImg.src = 'assets/etiquettes/'+source.dataset.proof+'.webp';
+    previewImg.alt = name + (isFour && !single ? ', planche de quatre étiquettes' : ', étiquette à plat');
+    previewImg.parentNode.classList.toggle('one', single);
+    $('#titrePlanche').textContent = name;
+    $('#proofSize').textContent = !isFour ? 'Étiquette entière de 10 × 5 cm · ' + source.parentNode.querySelector('figcaption span').textContent :
+      single ? 'Après découpe, chaque étiquette mesure 5 × 2,5 cm.' : 'Planche de 10 × 5 cm · 4 étiquettes de 5 × 2,5 cm à découper vous-même.';
+    detailBtn.hidden = !isFour;
+    detailBtn.textContent = single ? 'Revoir la planche entière' : 'Agrandir une étiquette';
+    detailBtn.onclick = () => showProof(chosen,!single);
+    openModal(proof);
+  }
+  proofs.forEach((button,i) => button.addEventListener('click',() => showProof(i)));
+  all('[data-proof-step]').forEach(button => button.addEventListener('click',() => showProof(chosen+Number(button.dataset.proofStep))));
+  proof.addEventListener('keydown',e => arrows(e, d => showProof(chosen+d)));
+
   // Tout le contenu de la file est local et disparaît quand on quitte la page.
   const atelier = $('#atelier'), title = $('#atelierTitre'), form = $('#ajout');
   const summary = $('#recap'), mail = $('#mailView'), qty = $('#qte');
@@ -81,6 +104,11 @@
   const number = new Intl.NumberFormat('fr-FR');
   const count = () => requests.reduce((s,item) => s+item.qty,0);
   const units = n => number.format(n) + (n === 1 ? ' étiquette' : ' étiquettes');
+
+  const perSheet = () => Number(form.elements.pose.value);
+  const realSize = per => per === 4 ? '5 × 2,5 cm' : '10 × 5 cm';
+  const pages = item => Math.ceil(item.qty/item.per);
+  const sheets = value => number.format(value) + (value === 1 ? ' planche' : ' planches');
 
   function view(panel,label) {
     [form, summary, mail].forEach(part => { part.hidden = part !== panel; });
@@ -96,7 +124,12 @@
     steps[0].disabled = !v || v <= +qty.min;
     steps[1].disabled = v >= +qty.max;
     qty.setCustomValidity(qty.value && !/^\d+$/.test(qty.value) ? 'Indiquez un nombre entier d’étiquettes.' : '');
+    const per = perSheet();
+    const total = Math.ceil(v/per);
+    $('#nbPlanches').textContent = !qty.validity.valid ? '' : sheets(total) + ' de 10 × 5 cm' +
+      (per === 4 ? ' à découper' + (v % 4 ? ' · ' + number.format(total * 4) + ' emplacements' : '') : '');
   }
+  all('[name=pose]').forEach(el => el.addEventListener('change',() => updateQty()));
   qty.addEventListener('input',() => updateQty());
   choices.forEach(btn => btn.addEventListener('click',() => updateQty(btn.dataset.amount)));
   steps.forEach(btn => btn.addEventListener('click',() => {
@@ -147,10 +180,11 @@
       URL.revokeObjectURL(url);
     }
   });
-  function add(i = -1) {
+  function add(i = -1, per = 1) {
     editing = i;
     const item = requests[i];
     form.reset();
+    form.elements.pose.value = String(item?.per || per);
     updateQty(item ? item.qty : 100);
     $('#produit').value = item ? item.name : '';
     setImage(item?.image,item?.file);
@@ -166,6 +200,7 @@
     $('.basket').setAttribute('aria-label','Ma file, '+units(total));
     $('.return-file').textContent = 'Ma file · ' + units(total);
     $('#total').textContent = units(total);
+    $('#nbTotal').textContent = sheets(requests.reduce((sum,item) => sum + pages(item),0)) + ' de 10 × 5 cm';
     window.labelPress?.show(requests,selected);
   }
   function el(tag, label) {
@@ -203,7 +238,7 @@
         sync();
         recap();
       };
-      text.append(el('strong',name), el('p',units(item.qty)));
+      text.append(el('strong',name), el('p',units(item.qty)), el('small',realSize(item.per) + ' · ' + sheets(pages(item)) + (item.per === 4 ? ' à découper' : '')));
       if (requests.length > 1) {
         const see = el('button','Voir');
         see.setAttribute('aria-label','Voir sur l’imprimante, '+name);
@@ -219,13 +254,13 @@
   form.addEventListener('submit',e => {
     e.preventDefault();
     if (!form.reportValidity() || send.disabled) return;
-    selected = {name:$('#produit').value.trim(),qty:qty.valueAsNumber,image:thumb,file:filename};
+    selected = {name:$('#produit').value.trim(),qty:qty.valueAsNumber,per:perSheet(),image:thumb,file:filename};
     if (editing === -1) requests.push(selected);
     else requests[editing] = selected;
     sync();
     recap();
   });
-  all('[data-new]').forEach(btn => btn.addEventListener('click',() => add()));
+  all('[data-new]').forEach(btn => btn.addEventListener('click',() => add(-1,btn.hasAttribute('data-four') ? 4 : 1)));
   all('[data-queue]').forEach(btn => btn.addEventListener('click',recap));
   $('#encore').addEventListener('click',() => add());
   $('#annuler').addEventListener('click',recap);
@@ -251,10 +286,11 @@
   $('#demander').addEventListener('click',() => {
     const lines = requests.map((it,i) => {
       const label = it.name || 'Modèle ' + (i+1);
-      return '• ' + label + ' — ' + units(it.qty) + (it.file ? ' (' + it.file + ')' : '');
+      return '• ' + label + ' — ' + units(it.qty) + ' de ' + realSize(it.per) +
+        ' (' + sheets(pages(it)) + (it.per === 4 ? ' de 4 à découper' : '') + ')' + (it.file ? ' · ' + it.file : '');
     });
     message.value = ['Bonjour LabelPrint,','','Je souhaite un devis pour ' + units(count()) + '.','',
-        ...lines,'','Merci de me préciser le prix et le délai.','','Bonne journée !'].join('\n');
+        ...lines,'','Au total, ' + sheets(requests.reduce((s,it) => s+pages(it),0)) + ' de 10 × 5 cm.','Merci de me préciser le prix et le délai.','','Bonne journée !'].join('\n');
     mailLink();
     view(mail,'Demande de devis');
   });

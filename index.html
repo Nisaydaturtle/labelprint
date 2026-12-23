@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#7623e9">
   <title>LabelPrint · Création et impression d’étiquettes personnalisées</title>
-  <meta name="description" content="Découvrez nos étiquettes pour pots, bougies, sachets et flacons. Essayez votre visuel sur l’imprimante LabelPrint et indiquez la quantité souhaitée pour un devis.">
+  <meta name="description" content="Découvrez nos planches de 10 × 5 cm pour pots, bougies, sachets et flacons. Essayez votre visuel sur l’imprimante LabelPrint et indiquez la quantité souhaitée pour un devis.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:type" content="website">
@@ -23,12 +23,13 @@
   <link rel="preload" href="assets/typo/dm-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/typo/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
-  <noscript><style>.actions,.menu,.motion,.hardware,[data-new],.slide-controls{display:none!important}.product button{pointer-events:none}.direct{display:inline-block;margin-top:.4em}</style></noscript>
+  <noscript><style>.actions,.menu,.motion,.hardware,[data-new],.slide-controls{display:none!important}.product button,.plaque{pointer-events:none}.direct{display:inline-block;margin-top:.4em}</style></noscript>
   <script defer src="presse.js"></script>
   <script defer src="site.js"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5M7.5 10.5h6M10.5 7.5v6"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.3 6 8.7 6.7L20.7 6"/></symbol>
@@ -90,8 +91,63 @@
     </div>
     <section class="work" id="realisations" aria-labelledby="workTitle">
       <div class="wrap">
+        <h2 id="workTitle">Nos réalisations</h2>
+        <p class="lead-print">Pour le moment, nous imprimons sur un seul format de <strong>10 × 5 cm</strong>. Utilisez toute la surface pour une grande étiquette ou divisez-la en quatre pour les petits contenants.</p>
+        <div class="examples">
+          <figure class="specimen amlou-pot">
+            <button type="button" class="plaque" data-proof="miamlou-500" aria-label="Agrandir Miamlou, Amlou · Pot de 500 g" aria-haspopup="dialog">
+              <img class="pot" loading="lazy" src="assets/produits/miamlou.webp" alt="Pot d’amlou Miamlou de 500 g illustré d’amandes et de miel" width="880" height="880">
+              <span class="agrandir" aria-hidden="true"><svg class="icon"><use href="#lens"/></svg></span>
+            </button>
+            <figcaption><strong>Miamlou</strong><span>Amlou · Pot de 500 g</span></figcaption>
+          </figure>
+          <figure class="specimen baie">
+            <button type="button" class="plaque" data-proof="guarana-100" aria-label="Agrandir Guarana en poudre, Sachet de 100 g" aria-haspopup="dialog">
+              <span class="page-label"><img width="1776" height="888" loading="lazy" src="assets/etiquettes/guarana-100.webp" alt="Étiquette du guarana en poudre de 100 g avec baies et paysage du Brésil"></span>
+              <span class="agrandir" aria-hidden="true"><svg class="icon"><use href="#lens"/></svg></span>
+            </button>
+            <figcaption><strong>Guarana en poudre</strong><span>Sachet de 100 g</span></figcaption>
+          </figure>
+          <figure class="specimen fleur">
+            <button type="button" class="plaque" data-proof="nigelle-100" aria-label="Agrandir Huile de nigelle, Ancienne édition · 100 ml" aria-haspopup="dialog">
+              <span class="page-label"><img width="1776" height="888" loading="lazy" src="assets/etiquettes/nigelle-100.webp" alt="Ancienne étiquette de l’huile de nigelle avec une fleur dessinée et un bandeau vert"></span>
+              <span class="agrandir" aria-hidden="true"><svg class="icon"><use href="#lens"/></svg></span>
+            </button>
+            <figcaption><strong>Huile de nigelle</strong><span>Ancienne édition · 100 ml</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="cut-intro">
+          <h3>Une planche, <em>quatre étiquettes.</em></h3>
+          <p>Coupez votre planche de 10 × 5 cm en deux dans chaque sens, le long des pointillés. Vous obtenez quatre étiquettes de <strong>5 × 2,5 cm</strong> à coller sur vos flacons ou vos sachets.</p>
+        </div>
+        <div class="examples four-up">
+          <figure class="specimen rav">
+            <button type="button" class="plaque" data-proof="ravintsara" aria-label="Agrandir Ravintsara bio, Huile essentielle · 10 ml" aria-haspopup="dialog">
+              <span class="page-label grid-cut"><img width="1776" height="888" loading="lazy" src="assets/etiquettes/ravintsara.webp" alt="Planche de quatre étiquettes Ravintsara bio de 10 ml avec repères de coupe">
+                <span class="rule-h" aria-hidden="true"><b>10 cm</b></span><span class="rule-v" aria-hidden="true"><b>5 cm</b></span>
+                <span class="rule-h part" aria-hidden="true"><b>5 cm</b></span><span class="rule-v part" aria-hidden="true"><b>2,5 cm</b></span></span>
+              <span class="agrandir" aria-hidden="true"><svg class="icon"><use href="#lens"/></svg></span>
+            </button>
+            <figcaption><strong>Ravintsara bio</strong><span>Huile essentielle · 10 ml</span></figcaption>
+          </figure>
+          <figure class="specimen propo">
+            <button type="button" class="plaque" data-proof="propolis" aria-label="Agrandir Propolis à mâcher, Granulés · 20 g" aria-haspopup="dialog">
+              <span class="page-label grid-cut"><img width="1776" height="888" loading="lazy" src="assets/etiquettes/propolis.webp" alt="Planche de quatre contre-étiquettes de propolis à mâcher en granulés de 20 g">
+                <span class="rule-h" aria-hidden="true"><b>10 cm</b></span><span class="rule-v" aria-hidden="true"><b>5 cm</b></span>
+                <span class="rule-h part" aria-hidden="true"><b>5 cm</b></span><span class="rule-v part" aria-hidden="true"><b>2,5 cm</b></span></span>
+              <span class="agrandir" aria-hidden="true"><svg class="icon"><use href="#lens"/></svg></span>
+            </button>
+            <figcaption><strong>Propolis à mâcher</strong><span>Granulés · 20 g</span></figcaption>
+          </figure>
+        </div>
+        <p class="price-note">Les prix visibles sur ces étiquettes sont ceux des produits. L’impression fait l’objet d’un devis.</p>
+        <div class="cut-call">
+          <div><strong>Combien de planches ?</strong><p>Pour 100 petites étiquettes identiques, comptez 25 planches à découper.</p></div>
+          <button type="button" class="button dark" data-new data-four aria-haspopup="dialog">Essayer la planche de 4 <svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
         <div class="section-top">
-          <h2 id="workTitle">Nos réalisations</h2>
+          <h3>D’autres supports</h3>
           <div class="slide-controls"><button type="button" data-slide="-1" aria-controls="galerie" aria-label="Réalisation précédente"><svg class="icon left"><use href="#arrow"/></svg></button><button type="button" data-slide="1" aria-controls="galerie" aria-label="Réalisation suivante"><svg class="icon"><use href="#arrow"/></svg></button></div>
         </div>
         <div class="gallery" id="galerie" aria-label="Exemples d’étiquettes" role="region" tabindex="0">
@@ -99,7 +155,6 @@
           <figure class="product candle"><button data-product="figue" aria-label="Agrandir la bougie Figue"><img loading="lazy" src="assets/produits/figue.webp" width="880" height="880" alt="Étiquette illustrée sur une bougie bordeaux parfumée à la figue"></button><figcaption>Figue <span>Bougie parfumée</span></figcaption></figure>
           <figure class="product juice"><button data-product="jus" aria-label="Agrandir la bouteille Zeste"><img loading="lazy" src="assets/produits/jus.webp" width="880" height="880" alt="Bouteille de jus d’orange Zeste avec une étiquette vert tendre"></button><figcaption>Zeste <span>Jus d’orange</span></figcaption></figure>
           <figure class="product soap"><button data-product="savon" aria-label="Agrandir le savon Écume"><img loading="lazy" src="assets/produits/savon.webp" width="880" height="880" alt="Boîte de savon Écume, étiquette aux motifs de vagues"></button><figcaption>Écume <span>Savon marin</span></figcaption></figure>
-          <figure class="product amlou"><button data-product="miamlou" aria-label="Agrandir le pot Miamlou"><img loading="lazy" src="assets/produits/miamlou.webp" width="880" height="880" alt="Pot de pâte à tartiner Miamlou avec une étiquette illustrée d’amandes"></button><figcaption>Miamlou <span>Pâte à tartiner</span></figcaption></figure>
         </div>
       </div>
     </section>
@@ -107,9 +162,9 @@
       <div class="wrap">
         <h2>Comment ça marche ?</h2>
         <ol>
-          <li><b>Ajoutez votre étiquette</b><p>Choisissez la quantité souhaitée. Importez votre visuel pour le voir sortir de l’imprimante ou indiquez simplement le nom de votre produit.</p></li>
+          <li><b>Ajoutez votre étiquette</b><p>Indiquez le nombre d’étiquettes et choisissez une ou quatre par planche. Importez un seul visuel pour le voir sortir de l’imprimante.</p></li>
           <li><b>Demandez un devis</b><p>La file récapitule vos quantités dans un e-mail. Joignez vos fichiers ou décrivez votre idée, puis envoyez le message à l’atelier.</p></li>
-          <li><b>Validez avant impression</b><p>On vous envoie le devis et le visuel à valider. Dès que vous donnez votre accord, on imprime vos étiquettes.</p></li>
+          <li><b>Validez et réglez</b><p>Après votre accord sur le devis et le visuel, on vous envoie un lien de paiement Stripe par e-mail. On lance l’impression une fois le paiement confirmé.</p></li>
         </ol>
         <button type="button" data-new class="button dark" aria-haspopup="dialog"><svg class="icon"><use href="#plus"/></svg>Ajouter votre étiquette à la file</button>
       </div>
@@ -117,10 +172,12 @@
     <section id="questions" class="wrap faq">
       <h2>Questions<br> fréquentes</h2>
       <div>
+        <details><summary>Quelles dimensions proposez-vous ?</summary><p>Notre seul format d’impression est actuellement de 10 × 5 cm. Vous pouvez garder la planche entière ou la découper vous-même en quatre étiquettes de 5 × 2,5 cm. Nous livrons les planches entières.</p></details>
+        <details><summary>Comment régler mon devis ?</summary><p>Une fois le devis et le visuel validés, vous recevez un lien individuel vers une page hébergée par Stripe. Le nom L’Artisan Bio – MIAMLOU peut apparaître au paiement. Vérifiez la référence et le montant avant de régler. Nous ne demandons jamais vos coordonnées bancaires par e-mail.</p><p><a href="mailto:labelprintdevis@gmail.com?subject=Mon%20lien%20de%20paiement%20LabelPrint&amp;body=Bonjour%2C%0AJe%20souhaite%20recevoir%20le%20lien%20de%20paiement%20pour%20mon%20devis%20">Demander un nouveau lien de paiement</a></p></details>
         <details><summary>Je n’ai pas encore de visuel. Pouvez-vous le créer ?</summary><p>Oui. Précisez le produit, son nom et la quantité souhaitée. Dans votre e-mail, décrivez les couleurs ou le style que vous aimez et joignez votre logo si vous en avez un.</p></details>
         <details><summary>Est-ce possible pour une petite série ?</summary><p>Oui, indiquez le nombre d’exemplaires dont vous avez besoin. Pour plusieurs modèles, ajoutez chaque étiquette avec sa propre quantité.</p></details>
         <details><summary>Comment vous envoyer mon fichier ?</summary><p>Votre aperçu reste sur votre appareil. Joignez le fichier original de chaque étiquette à votre e-mail, de préférence en PDF ou en image haute définition.</p></details>
-        <details><summary>Ajouter une étiquette lance-t-il l’impression ?</summary><p>Non. La file affiche une simulation dans cet onglet. Votre demande arrive à l’atelier lorsque vous envoyez l’e-mail. Nous attendons votre accord sur le devis et le visuel avant d’imprimer.</p></details>
+        <details><summary>Ajouter une étiquette lance-t-il l’impression ?</summary><p>Non. La file affiche une simulation dans cet onglet. Votre demande arrive à l’atelier lorsque vous envoyez l’e-mail. Nous lançons l’impression après validation du devis et du visuel, une fois le paiement confirmé.</p></details>
       </div>
     </section>
     <footer id="contact">
@@ -133,12 +190,34 @@
     </footer>
   </main>
 
+  <dialog id="preuve" aria-labelledby="titrePlanche">
+    <button class="close" data-close aria-label="Fermer l’aperçu"><svg class="icon"><use href="#close"/></svg></button>
+    <div id="previewBg"><div class="print-detail"><img id="proofImg" alt=""></div></div>
+    <div class="proof-text">
+      <div class="section-top">
+        <h3 id="titrePlanche"></h3>
+        <div class="slide-controls">
+          <button type="button" data-proof-step="-1" aria-label="Étiquette précédente"><svg class="icon left"><use href="#arrow"/></svg></button>
+          <button type="button" data-proof-step="1" aria-label="Étiquette suivante"><svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <p id="proofSize" aria-live="polite"></p>
+      <button type="button" id="detailBtn" class="text-btn" hidden></button>
+    </div>
+  </dialog>
   <dialog id="atelier" aria-labelledby="atelierTitre">
     <div class="inner">
       <button class="close" data-close aria-label="Fermer"><svg class="icon"><use href="#close"/></svg></button>
       <h2 id="atelierTitre" tabindex="-1">Votre étiquette</h2>
       <form id="ajout">
-        <label for="qte">Quantité souhaitée</label>
+        <fieldset class="layout-options">
+          <legend>Sur une planche de 10 × 5 cm</legend>
+          <div>
+            <label><input type="radio" name="pose" value="1" checked><span><i></i><b>1 étiquette</b><small>10 × 5 cm</small></span></label>
+            <label><input type="radio" name="pose" value="4"><span><i></i><b>4 à découper</b><small>5 × 2,5 cm chacune</small></span></label>
+          </div>
+        </fieldset>
+        <label for="qte">Quantité d’étiquettes souhaitée</label>
         <div class="quantity">
           <button type="button" data-step="-1" aria-label="Retirer un exemplaire">−</button>
           <input id="qte" type="number" min="1" max="999999999" step="1" inputmode="numeric" value="100" required>
@@ -147,6 +226,7 @@
         <div class="options" aria-label="Quantités suggérées">
           <button type="button" data-amount="25">25</button><button type="button" data-amount="50">50</button><button type="button" data-amount="100">100</button><button type="button" data-amount="250">250</button><button type="button" data-amount="500">500</button>
         </div>
+        <p id="nbPlanches" aria-live="polite"></p>
         <label for="produit">Nom du produit <small>Facultatif</small></label>
         <input id="produit" maxlength="60" placeholder="Confiture de fraises" autocomplete="off">
         <label for="visuel">Aperçu de votre visuel <small>Facultatif</small></label>
@@ -164,6 +244,7 @@
         <ul id="liste"></ul>
         <button type="button" class="text-btn" id="encore">+ Ajouter une autre étiquette</button>
         <div class="total">Total <strong id="total"></strong></div>
+        <p id="nbTotal"></p>
         <button class="button submit" type="button" id="voir">Voir sur l’imprimante <svg class="icon"><use href="#arrow"/></svg></button>
         <button class="button secondary" type="button" id="demander"><svg class="icon"><use href="#mail"/></svg>Demander un devis</button>
         <p class="hint">La file reste dans cet onglet. Elle ne lance aucune impression.</p>

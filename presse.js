@@ -45,7 +45,22 @@
     if (g.roundRect) g.roundRect(16, 10, 768, 380, 23);
     else g.rect(16, 10, 768, 380);
     g.clip();
-    if (item instanceof HTMLImageElement) {
+    if (item.per === 4) {
+      const mini = vignette({...item,per:1});
+      for (const x of [16,400]) for (const y of [10,200]) {
+        g.drawImage(mini,16,10,768,380,x,y,384,190);
+      }
+      g.setLineDash([6,5]);
+      g.strokeStyle = '#fff';
+      g.lineWidth = 3;
+      g.beginPath();
+      g.moveTo(400,10);g.lineTo(400,390);
+      g.moveTo(16,200);g.lineTo(784,200);
+      g.stroke();
+      g.lineDashOffset = 6;
+      g.strokeStyle = '#271743';
+      g.stroke();
+    } else if (item instanceof HTMLImageElement) {
       g.drawImage(item, 16, 10, 768, 380);
     } else if (item.image) {
       const ratio = Math.min(768 / item.image.width, 380 / item.image.height);

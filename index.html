@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7623e9">
+  <title>LabelPrint · Création et impression d’étiquettes personnalisées</title>
+  <meta name="description" content="Découvrez nos étiquettes pour pots, bougies, sachets et flacons. Essayez votre visuel sur l’imprimante LabelPrint et indiquez la quantité souhaitée pour un devis.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LabelPrint">
+  <meta property="og:url" content="https://nisaydaturtle.github.io/labelprint/">
+  <meta property="og:image" content="https://nisaydaturtle.github.io/labelprint/assets/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="L’imprimante LabelPrint fait défiler les étiquettes Zeste et Alto sur un fond violet.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://nisaydaturtle.github.io/labelprint/">
+  <meta property="og:title" content="LabelPrint · Vos étiquettes, à votre image.">
+  <meta property="og:description" content="Conception et impression d’étiquettes pour les artisans et les indépendants. Essayez votre visuel sur notre imprimante virtuelle.">
+  <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/typo/dm-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/typo/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <noscript><style>.actions,.menu,.motion,.hardware,[data-new],.slide-controls{display:none!important}.product button{pointer-events:none}.direct{display:inline-block;margin-top:.4em}</style></noscript>
+  <script defer src="presse.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.3 6 8.7 6.7L20.7 6"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 5.2q0-1.6 1.4-.8l11 6.7q1.5.9 0 1.8l-11 6.7q-1.4.8-1.4-.8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 6v12M16 6v12"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4q0 3 3 3h10q3 0 3-3v-4"/></symbol>
+    <symbol id="queue" viewBox="0 0 24 24"><path d="M5 3h15v12H5zM2 7v12h14M9 7h7m-7 4h3"/></symbol>
+  </svg>
+  <a class="skip" href="#accueil">Aller au contenu</a>
+  <main>
+    <div class="stage" id="haut">
+      <header class="wrap top">
+        <a class="brand" href="#haut" aria-label="LabelPrint, accueil"><img src="assets/logo.svg" alt="LabelPrint" width="1353" height="325"></a>
+        <nav id="nav" aria-label="Navigation principale">
+          <a href="#realisations">Nos réalisations</a>
+          <a href="#etapes">Comment ça marche ?</a>
+          <a href="#questions">FAQ</a>
+        </nav>
+        <div class="tools">
+          <button type="button" class="basket" data-queue hidden aria-haspopup="dialog"><svg class="icon"><use href="#queue"/></svg> <span>Ma file</span><b id="count">0</b></button>
+          <a class="contact" href="#contact"><span>Nous contacter</span><span class="short-contact">Contact</span> <svg class="icon"><use href="#out"/></svg></a>
+          <button class="menu" aria-label="Ouvrir le menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" class="icon"><path d="M3 8h18M3 16h18"/></svg></button>
+        </div>
+      </header>
+      <section id="accueil" class="wrap hero" aria-labelledby="titre">
+        <div class="intro">
+          <h1 id="titre">Vos étiquettes,<br><em>à votre image.</em></h1>
+          <p>On crée et on imprime des étiquettes personnalisées pour les artisans, les marques et les indépendants.</p>
+          <noscript><a class="button direct" href="mailto:labelprintdevis@gmail.com?subject=Demande%20de%20devis">Indiquer votre quantité par e-mail</a></noscript>
+          <div class="actions">
+            <button type="button" class="button" data-new aria-haspopup="dialog"><svg class="icon"><use href="#plus"/></svg>Ajouter votre étiquette à la file</button>
+            <button type="button" class="film" data-film aria-haspopup="dialog"><span><svg class="icon"><use href="#play"/></svg></span>Voir le spot <small>0:31</small></button>
+          </div>
+          <button type="button" class="return-file" data-queue hidden></button>
+        </div>
+        <div class="theatre" id="imprimante">
+          <div class="press">
+            <img class="machine" fetchpriority="high" src="assets/imprimante.webp" width="1810" height="1810" alt="Imprimante LabelPrint avec une bande d’étiquettes en couleurs">
+            <canvas aria-hidden="true" id="ruban" width="800" height="1200"></canvas>
+            <div class="fallback" aria-hidden="true">
+              <img src="assets/bobine/zeste.webp" alt=""><img src="assets/bobine/alto.webp" alt=""><img src="assets/bobine/citron.webp" alt=""><img src="assets/bobine/matcha.webp" alt="">
+            </div>
+            <svg class="marks" aria-hidden="true" viewBox="0 0 92 86" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="7" d="M19 11 47 45M63 6l5 26M6 54l30 11"/></svg>
+            <svg class="stamp" viewBox="0 0 144 144" role="img" aria-label="Petites séries bienvenues">
+              <defs><path id="haut-cercle" d="M22,72a50,50 0 1 1 100,0"/><path id="bas-cercle" d="M11,72a61,61 0 0 0 122,0"/></defs>
+              <circle cx="72" cy="72" r="71" fill="#44fabe"/>
+              <g fill="#140b2e"><text><textPath href="#haut-cercle" startOffset="50%">PETITES SÉRIES</textPath></text><text><textPath href="#bas-cercle" startOffset="50%">BIENVENUES</textPath></text>
+              <path d="m16 67 1.9 5.1L23 74l-5.1 1.9L16 81l-1.9-5.1L9 74l5.1-1.9zM128 67l1.9 5.1L135 74l-5.1 1.9L128 81l-1.9-5.1L121 74l5.1-1.9z"/>
+              <ellipse cx="57" cy="59" rx="5.6" ry="12.5"/><ellipse cx="86" cy="59" rx="5.6" ry="12.5"/></g>
+              <path d="M39 79c11 32 53 33 67 0M34 82l10-6m56 0 10 6" fill="none" stroke="#140b2e" stroke-width="5.1" stroke-linecap="round"/>
+            </svg>
+            <button type="button" id="power" class="hardware" aria-label="Mettre l’imprimante en pause" tabindex="-1"></button>
+          </div>
+        </div>
+        <button type="button" id="motion" class="motion" aria-label="Mettre l’animation en pause" title="Mettre l’animation en pause"><svg class="icon"><use href="#pause"/></svg></button>
+      </section>
+    </div>
+    <section class="work" id="realisations" aria-labelledby="workTitle">
+      <div class="wrap">
+        <div class="section-top">
+          <h2 id="workTitle">Nos réalisations</h2>
+          <div class="slide-controls"><button type="button" data-slide="-1" aria-controls="galerie" aria-label="Réalisation précédente"><svg class="icon left"><use href="#arrow"/></svg></button><button type="button" data-slide="1" aria-controls="galerie" aria-label="Réalisation suivante"><svg class="icon"><use href="#arrow"/></svg></button></div>
+        </div>
+        <div class="gallery" id="galerie" aria-label="Exemples d’étiquettes" role="region" tabindex="0">
+          <figure class="product coffee"><button data-product="cafe" aria-label="Agrandir le sachet de café Alto"><img loading="lazy" src="assets/produits/cafe.webp" width="880" height="880" alt="Sachet de café bleu à étiquette Alto avec un soleil orange"></button><figcaption>Alto <span>Café en grains</span></figcaption></figure>
+          <figure class="product candle"><button data-product="figue" aria-label="Agrandir la bougie Figue"><img loading="lazy" src="assets/produits/figue.webp" width="880" height="880" alt="Étiquette illustrée sur une bougie bordeaux parfumée à la figue"></button><figcaption>Figue <span>Bougie parfumée</span></figcaption></figure>
+          <figure class="product juice"><button data-product="jus" aria-label="Agrandir la bouteille Zeste"><img loading="lazy" src="assets/produits/jus.webp" width="880" height="880" alt="Bouteille de jus d’orange Zeste avec une étiquette vert tendre"></button><figcaption>Zeste <span>Jus d’orange</span></figcaption></figure>
+          <figure class="product soap"><button data-product="savon" aria-label="Agrandir le savon Écume"><img loading="lazy" src="assets/produits/savon.webp" width="880" height="880" alt="Boîte de savon Écume, étiquette aux motifs de vagues"></button><figcaption>Écume <span>Savon marin</span></figcaption></figure>
+          <figure class="product amlou"><button data-product="miamlou" aria-label="Agrandir le pot Miamlou"><img loading="lazy" src="assets/produits/miamlou.webp" width="880" height="880" alt="Pot de pâte à tartiner Miamlou avec une étiquette illustrée d’amandes"></button><figcaption>Miamlou <span>Pâte à tartiner</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section id="etapes" class="steps">
+      <div class="wrap">
+        <h2>Comment ça marche ?</h2>
+        <ol>
+          <li><b>Ajoutez votre étiquette</b><p>Choisissez la quantité souhaitée. Importez votre visuel pour le voir sortir de l’imprimante ou indiquez simplement le nom de votre produit.</p></li>
+          <li><b>Demandez un devis</b><p>La file récapitule vos quantités dans un e-mail. Joignez vos fichiers ou décrivez votre idée, puis envoyez le message à l’atelier.</p></li>
+          <li><b>Validez avant impression</b><p>On vous envoie le devis et le visuel à valider. Dès que vous donnez votre accord, on imprime vos étiquettes.</p></li>
+        </ol>
+        <button type="button" data-new class="button dark" aria-haspopup="dialog"><svg class="icon"><use href="#plus"/></svg>Ajouter votre étiquette à la file</button>
+      </div>
+    </section>
+    <section id="questions" class="wrap faq">
+      <h2>Questions<br> fréquentes</h2>
+      <div>
+        <details><summary>Je n’ai pas encore de visuel. Pouvez-vous le créer ?</summary><p>Oui. Précisez le produit, son nom et la quantité souhaitée. Dans votre e-mail, décrivez les couleurs ou le style que vous aimez et joignez votre logo si vous en avez un.</p></details>
+        <details><summary>Est-ce possible pour une petite série ?</summary><p>Oui, indiquez le nombre d’exemplaires dont vous avez besoin. Pour plusieurs modèles, ajoutez chaque étiquette avec sa propre quantité.</p></details>
+        <details><summary>Comment vous envoyer mon fichier ?</summary><p>Votre aperçu reste sur votre appareil. Joignez le fichier original de chaque étiquette à votre e-mail, de préférence en PDF ou en image haute définition.</p></details>
+        <details><summary>Ajouter une étiquette lance-t-il l’impression ?</summary><p>Non. La file affiche une simulation dans cet onglet. Votre demande arrive à l’atelier lorsque vous envoyez l’e-mail. Nous attendons votre accord sur le devis et le visuel avant d’imprimer.</p></details>
+      </div>
+    </section>
+    <footer id="contact">
+      <div class="wrap">
+        <img src="assets/logo.svg" width="1353" height="325" alt="LabelPrint">
+        <h2>Parlons de vos étiquettes.</h2>
+        <a href="mailto:labelprintdevis@gmail.com" class="address">labelprintdevis@gmail.com <svg class="icon"><use href="#out"/></svg></a>
+        <div class="footline"><span>Conception et impression d’étiquettes</span><a href="#haut">Haut de page ↑</a></div>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="atelier" aria-labelledby="atelierTitre">
+    <div class="inner">
+      <button class="close" data-close aria-label="Fermer"><svg class="icon"><use href="#close"/></svg></button>
+      <h2 id="atelierTitre" tabindex="-1">Votre étiquette</h2>
+      <form id="ajout">
+        <label for="qte">Quantité souhaitée</label>
+        <div class="quantity">
+          <button type="button" data-step="-1" aria-label="Retirer un exemplaire">−</button>
+          <input id="qte" type="number" min="1" max="999999999" step="1" inputmode="numeric" value="100" required>
+          <button type="button" data-step="1" aria-label="Ajouter un exemplaire">+</button>
+        </div>
+        <div class="options" aria-label="Quantités suggérées">
+          <button type="button" data-amount="25">25</button><button type="button" data-amount="50">50</button><button type="button" data-amount="100">100</button><button type="button" data-amount="250">250</button><button type="button" data-amount="500">500</button>
+        </div>
+        <label for="produit">Nom du produit <small>Facultatif</small></label>
+        <input id="produit" maxlength="60" placeholder="Confiture de fraises" autocomplete="off">
+        <label for="visuel">Aperçu de votre visuel <small>Facultatif</small></label>
+        <div class="drop" id="drop">
+          <label for="visuel" id="selection"><svg class="icon"><use href="#upload"/></svg>Choisir une image</label>
+          <input type="file" id="visuel" accept="image/jpeg,image/png,image/webp">
+          <div id="imageRecue" hidden><img alt="Aperçu de votre visuel" id="mini"><span id="filename"></span><button type="button" id="supprimer" aria-label="Retirer le visuel"><svg class="icon"><use href="#close"/></svg></button></div>
+        </div>
+        <p class="hint">JPG, PNG ou WebP. L’aperçu reste sur votre appareil. Joignez l’original à votre e-mail de demande de devis.</p>
+        <p class="error" id="erreur" role="alert"></p>
+        <button class="button submit" id="valider" type="submit">Ajouter à la file</button>
+        <button type="button" class="text-btn" id="annuler" hidden>Retour à ma file</button>
+      </form>
+      <div id="recap" hidden>
+        <ul id="liste"></ul>
+        <button type="button" class="text-btn" id="encore">+ Ajouter une autre étiquette</button>
+        <div class="total">Total <strong id="total"></strong></div>
+        <button class="button submit" type="button" id="voir">Voir sur l’imprimante <svg class="icon"><use href="#arrow"/></svg></button>
+        <button class="button secondary" type="button" id="demander"><svg class="icon"><use href="#mail"/></svg>Demander un devis</button>
+        <p class="hint">La file reste dans cet onglet. Elle ne lance aucune impression.</p>
+      </div>
+      <div id="mailView" hidden>
+        <p>Envoyez cette demande à <strong>labelprintdevis@gmail.com</strong>. Joignez vos fichiers à l’e-mail. Les aperçus restent sur votre appareil.</p>
+        <textarea id="message" rows="7" aria-label="Votre demande de devis" spellcheck="true"></textarea>
+        <a class="button submit" id="ouvrirMail" href="mailto:labelprintdevis@gmail.com">Ouvrir ma messagerie <svg class="icon"><use href="#out"/></svg></a>
+        <button class="button secondary" type="button" id="copier">Copier la demande</button>
+        <p class="hint" id="aideMail" role="status">L’envoi se fait dans votre messagerie.</p>
+        <button class="text-btn" id="retour" type="button">Retour à ma file</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="visionneuse" aria-label="Le spot LabelPrint">
+    <button class="close" data-close aria-label="Fermer le spot"><svg class="icon"><use href="#close"/></svg></button>
+    <video playsinline controls preload="none" aria-label="Conception et impression d’étiquettes"><track kind="captions" label="Français" srclang="fr" src="assets/spot.vtt"></video>
+  </dialog>
+  <dialog id="loupe" aria-labelledby="nomPhoto">
+    <button class="close" data-close aria-label="Fermer la réalisation"><svg class="icon"><use href="#close"/></svg></button>
+    <div id="grandVisuel"></div>
+    <div class="section-top"><h3 id="nomPhoto"></h3><div class="slide-controls"><button data-view="-1" aria-label="Image précédente"><svg class="icon left"><use href="#arrow"/></svg></button><button data-view="1" aria-label="Image suivante"><svg class="icon"><use href="#arrow"/></svg></button></div></div>
+  </dialog>
+</body></html>
